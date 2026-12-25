@@ -344,7 +344,10 @@ h1,h2,h3,h4{font-family:var(--font-display);line-height:1.3;margin:0;font-weight
   .line img,.line .noimg{width:70px;height:70px}
   .toasts{bottom:calc(var(--bottom-nav-h) + 12px)}
   .mobile-search{display:block}
-  .hero-box{min-height:420px}\n  .cats:not(.circles):not(.wide) .cat-card{min-height:132px;padding:9px 5px 10px;border-radius:16px}\n  .cats:not(.circles):not(.wide) .cat-card img,.cats:not(.circles):not(.wide) .cat-card .cat-ph{width:82%;height:68%}\n  .cats:not(.circles):not(.wide) .cat-card span:not(.cat-ph){font-size:13px}
+  .hero-box{min-height:420px}
+.cats:not(.circles):not(.wide) .cat-card{min-height:132px;padding:9px 5px 10px;border-radius:16px}
+.cats:not(.circles):not(.wide) .cat-card img,.cats:not(.circles):not(.wide) .cat-card .cat-ph{width:82%;height:68%}
+.cats:not(.circles):not(.wide) .cat-card span:not(.cat-ph){font-size:13px}
 }
 .mobile-search{display:none;padding-block:10px 0}
 @media (min-width:721px){.toasts{bottom:24px}}
@@ -352,29 +355,46 @@ h1,h2,h3,h4{font-family:var(--font-display);line-height:1.3;margin:0;font-weight
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.hero-bar button.on::after{animation:none;transform:scaleX(1)}}
 
 
-/* إصلاح بانر السيوفي: إظهار الصورة كاملة وبإضاءتها الأصلية */
+
+
+/* Al-Syoufi hero: show the complete uploaded banner at natural brightness */
 .hero-box{
-  aspect-ratio:16/9;
-  min-height:0;
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  min-height:0 !important;
   height:auto;
-  background:#f7f7ed;
+  background:#fff;
+  overflow:hidden;
 }
 .hero-slide{
   align-items:stretch;
-  background:#f7f7ed;
+  background:#fff;
 }
-.hero-slide img{
+.hero-slide picture{
+  position:absolute;
+  inset:0;
+  display:block;
   width:100%;
   height:100%;
-  object-fit:contain;
-  object-position:center;
 }
-.hero-slide::before{display:none}
-.hero-copy{display:none}
+.hero-slide img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain !important;
+  object-position:center;
+  filter:none !important;
+  opacity:1 !important;
+}
+.hero-slide::before{content:none !important;display:none !important}
+.hero-copy{display:none !important}
 @media (max-width:720px){
+  .hero{padding-block:12px 8px}
   .hero-box{
-    aspect-ratio:16/9;
-    min-height:0;
+    aspect-ratio:16 / 9;
+    min-height:0 !important;
     height:auto;
+    border-radius:20px;
   }
 }
