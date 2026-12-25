@@ -11,12 +11,12 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "alsyoufi-poultry-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "b3322161-bafb-465a-a840-73cde98f4f02"
 migrations_dir = "migrations"
 
 [[kv_namespaces]]
 binding = "MEDIA_KV"
-id = "1eafda09cfc049beb458e4cf643df5ef"
+id = "0ca27fa7375d45ddb55c34c9cfd991b4"
 
 [vars]
 MAX_IMAGE_BYTES = "2000000"
