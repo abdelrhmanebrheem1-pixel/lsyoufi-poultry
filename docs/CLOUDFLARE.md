@@ -1,32 +1,29 @@
-# تعليمات Cloudflare (خطوة بخطوة)
+# إعدادات Cloudflare — السيوفي للدواجن
 
-المتطلبات: حساب Cloudflare مجاني، Node.js 20+.
+تم إنشاء موارد المشروع مسبقًا على حساب Cloudflare **أحمد** وربطها في `wrangler.toml`:
 
-```bash
-npm install
-npx wrangler login
+- Worker: `alsyoufi-poultry`
+- D1: `alsyoufi-poultry-db`
+- KV: `alsyoufi-poultry-media`
+- Migration `0001_core_schema.sql` تم تطبيقها على قاعدة الإنتاج وتسجيلها في `d1_migrations`.
 
-# 1) قاعدة البيانات
-npx wrangler d1 create aurora-db
-#   انسخ database_id الناتج إلى wrangler.toml (قسم d1_databases)
+## النشر من GitHub
 
-# 2) تخزين الصور
-npx wrangler kv namespace create MEDIA_KV
-#   انسخ id الناتج إلى wrangler.toml (قسم kv_namespaces)
+1. افتح Cloudflare Dashboard وسجّل الدخول إلى حساب **أحمد**.
+2. افتح **Workers & Pages** ثم **Create** ثم **Import a repository**.
+3. اختر مستودع `abdelrhmanebrheem1-pixel/lsyoufi-poultry`.
+4. اجعل مجلد المشروع الجذر `/`، وأمر البناء/النشر `npm run deploy`، واترك ملف الإعدادات `wrangler.toml` هو مصدر إعدادات Worker.
+5. قبل إكمال النشر، أضف Secret باسم `ADMIN_SETUP_TOKEN` من إعدادات Worker. استخدم قيمة عشوائية طويلة لا تقل عن 32 حرفًا، ولا تضعها في GitHub أو داخل الملفات.
+6. أكمل النشر وانتظر نجاحه، ثم افتح رابط `workers.dev` الناتج وأضف `/admin/`.
 
-# 3) تطبيق الـ Migrations على قاعدة الإنتاج
-npx wrangler d1 migrations apply aurora-db --remote
+## إعداد أول مدير
 
-# 4) السر الوحيد المطلوب (16 حرفًا على الأقل، عشوائي وطويل)
-npx wrangler secret put ADMIN_SETUP_TOKEN
-
-# 5) النشر
-npx wrangler deploy
-```
-بعد النشر يظهر رابط `*.workers.dev`. افتح `/admin/` وأكمل الإعداد الأول. لربط نطاقك: Workers & Pages → الـ Worker → Settings → Domains & Routes.
+في أول زيارة إلى `/admin/` ستظهر شاشة الإعداد الأول. أدخل قيمة `ADMIN_SETUP_TOKEN` نفسها التي أضفتها كـ Secret، ثم اختر اسم مستخدم وكلمة مرور قوية (10 أحرف على الأقل). هذه الخطوة تتم مرة واحدة فقط.
 
 ## ملاحظات
-- كل **Migration جديدة** تضعها في `migrations/` بأرقام متتابعة ثم أعد تنفيذ الأمر في الخطوة 3.
-- لا تحذف المدير: لإعادة تعيين كلمة المرور نفّذ `npx wrangler d1 execute aurora-db --remote --command "DELETE FROM admin_users"` ثم أعد الإعداد الأول بالسر.
-- المهام المجدولة (Cron يوميًا 03:17 UTC) تنظّف الجلسات المنتهية وسجل Rate Limit.
-- راقب الاستهلاك المجاني: D1 (قراءات/كتابات الصفوف) وKV (1000 كتابة/يوم) وWorkers (100,000 طلب/يوم).
+
+- لا تنشئ قاعدة D1 أو KV جديدة؛ الموارد الحالية مربوطة بالفعل في `wrangler.toml`.
+- لا تعِد تطبيق migration الأولى يدويًا؛ تم تطبيقها على قاعدة الإنتاج وتسجيلها.
+- أي Migration جديدة تضاف إلى `migrations/` برقم متتابع، ثم تنفذ:
+  `npm run db:migrate:remote`.
+- لا تضع أسرارًا أو كلمات مرور في المستودع.
