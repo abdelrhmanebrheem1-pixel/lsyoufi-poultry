@@ -2,7 +2,7 @@
 
 تم إنشاء موارد المشروع مسبقًا على حساب Cloudflare **أحمد** وربطها في `wrangler.toml`:
 
-- Worker: `alsyoufi-poultry`
+- Worker: `lsyoufi-poultry`
 - D1: `alsyoufi-poultry-db`
 - KV: `alsyoufi-poultry-media`
 - Migration `0001_core_schema.sql` تم تطبيقها على قاعدة الإنتاج وتسجيلها في `d1_migrations`.
