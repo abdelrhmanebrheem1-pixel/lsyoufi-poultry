@@ -1,5 +1,5 @@
 # Al-Syoufi Poultry — Cloudflare Workers + D1 + KV
-name = "alsyoufi-poultry"
+name = "lsyoufi-poultry"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
 
